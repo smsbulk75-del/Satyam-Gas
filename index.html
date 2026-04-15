@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Satyam Gas | Reliable LPG Solutions</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #fafafc;
+      color: #1a2c2e;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* header & navigation */
+    .header {
+      background: #0f2c2b;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 18px 0;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #FFD966, #FFB347);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo p {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #f0f3f0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: 0.2s;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      border-bottom-color: #FFB347;
+      color: #FFE0A3;
+    }
+
+    /* Hero section */
+    .hero {
+      background: linear-gradient(105deg, #0e2a28 0%, #1e4a45 100%);
+      padding: 80px 0;
+      color: white;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      justify-content: space-between;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-text h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 30px;
+      max-width: 550px;
+    }
+
+    .hero-icon {
+      flex: 0.6;
+      text-align: center;
+    }
+
+    .hero-icon i {
+      font-size: 10rem;
+      color: #FFB347;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+    }
+
+    .btn-primary {
+      background: #FFB347;
+      border: none;
+      padding: 14px 34px;
+      font-weight: 700;
+      border-radius: 40px;
+      color: #0f2c2b;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+      text-decoration: none;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+
+    .btn-primary:hover {
+      background: #ffa01e;
+      transform: translateY(-2px);
+    }
+
+    /* about section (always visible on home) */
+    .about-section {
+      margin: 70px 0;
+      background: white;
+      border-radius: 36px;
+      padding: 48px 40px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+      border: 1px solid #e9e6df;
+    }
+
+    .about-section h3 {
+      font-size: 2rem;
+      color: #0f2c2b;
+      margin-bottom: 24px;
+      border-left: 6px solid #FFB347;
+      padding-left: 20px;
+    }
+
+    .about-section p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #2c423f;
+      margin-bottom: 20px;
+    }
+
+    .info-badge {
+      background: #FEF6E6;
+      padding: 20px;
+      border-radius: 28px;
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: space-between;
+    }
+
+    .badge-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-item i {
+      font-size: 1.8rem;
+      color: #FFB347;
+    }
+
+    /* page sections (dynamic) */
+    .page-section {
+      display: none;
+      animation: fadeSlide 0.4s ease;
+      margin: 50px 0 80px;
+    }
+
+    .active-section {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(12px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    .policy-card, .terms-card, .contact-card {
+      background: white;
+      border-radius: 36px;
+      padding: 44px;
+      box-shadow: 0 16px 32px rgba(0,0,0,0.05);
+      border: 1px solid #ece5d8;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0f2c2b;
+      margin-bottom: 28px;
+      border-left: 6px solid #FFB347;
+      padding-left: 20px;
+    }
+
+    .policy-card h4, .terms-card h4 {
+      font-size: 1.4rem;
+      margin: 28px 0 12px 0;
+      color: #1f5e58;
+    }
+
+    .policy-card p, .terms-card p, .contact-card p {
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      color: #2c423f;
+    }
+
+    .contact-details-grid {
+      background: #FEF9F0;
+      border-radius: 28px;
+      padding: 28px;
+      margin: 30px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .contact-item i {
+      font-size: 2rem;
+      color: #FF9F2e;
+    }
+
+    .address-block {
+      background: #eef3f0;
+      border-radius: 24px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    footer {
+      background: #0f2c2b;
+      color: #d9e0db;
+      padding: 36px 0 28px;
+      margin-top: 60px;
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+    }
+
+    .footer-links a {
+      color: #FFD966;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 780px) {
+      .container {
+        padding: 0 20px;
+      }
+      .hero-text h2 {
+        font-size: 2rem;
+      }
+      .hero-icon i {
+        font-size: 6rem;
+      }
+      .policy-card, .terms-card {
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav-bar">
+    <div class="logo">
+      <h1>SATYAM GAS</h1>
+      <p>Reliable LPG Solutions | Safety First</p>
+    </div>
+    <div class="nav-links">
+      <a href="#" data-page="home" class="nav-link active-nav">Home</a>
+      <a href="#" data-page="privacy" class="nav-link">Privacy Policy</a>
+      <a href="#" data-page="terms" class="nav-link">Terms & Conditions</a>
+      <a href="#" data-page="contact" class="nav-link">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME SECTION (includes About SATYAM GAS) -->
+  <div id="home-section" class="page-section active-section">
+    <div class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h2>Powering Homes & Businesses<br>With Trust & Safety</h2>
+          <p>SATYAM GAS – your partner for high-quality LPG & gas solutions. Timely delivery, uncompromised safety, and dedicated customer support.</p>
+          <a href="#" data-page="contact" class="btn-primary" id="heroContactBtn">Connect with us <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="hero-icon">
+          <i class="fas fa-fire"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- About SATYAM GAS block (exactly as described) -->
+      <div class="about-section">
+        <h3>About SATYAM GAS</h3>
+        <p>SATYAM GAS is a trusted provider of reliable and efficient gas solutions, committed to delivering quality products and services to meet the needs of households, businesses, and industries. With a strong focus on safety, timely delivery, and customer satisfaction, we ensure a seamless experience for all our customers.</p>
+        <p>We specialize in the supply and distribution of LPG and related gas services, maintaining high standards of quality and compliance. Our experienced team works diligently to provide prompt support, transparent processes, and dependable service at every step.</p>
+        <p>At SATYAM GAS, our mission is to build long-term relationships by offering safe, convenient, and cost-effective energy solutions that our customers can rely on every day.</p>
+        
+        <div class="info-badge">
+          <div class="badge-item"><i class="fas fa-map-marker-alt"></i> <span><strong>Address:</strong> 5/1, Shoping Complex, Vijay Nagar, Indore, MP - 452010</span></div>
+          <div class="badge-item"><i class="fas fa-envelope"></i> <span>satyamgascompany@gmail.com</span></div>
+          <div class="badge-item"><i class="fas fa-truck-fast"></i> <span>24/7 Emergency Support</span></div>
+        </div>
+      </div>
+
+      <!-- extra quick highlight -->
+      <div style="background: #fff7ef; border-radius: 28px; padding: 30px; margin: 20px 0 50px; text-align: center;">
+        <i class="fas fa-check-circle" style="color:#FFB347; font-size: 2rem;"></i>
+        <h3 style="margin-top: 12px;">Why choose SATYAM GAS?</h3>
+        <p style="max-width: 700px; margin: 12px auto 0;">✔️ Safety certified cylinders & equipment  ✔️ On-time doorstep delivery  ✔️ Competitive pricing  ✔️ 24/7 customer helpline</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY POLICY SECTION -->
+  <div id="privacy-section" class="page-section">
+    <div class="container">
+      <div class="policy-card">
+        <h2 class="section-title">Privacy Policy</h2>
+        <p><strong>Effective Date:</strong> 01/01/2024</p>
+        <p>SATYAM GAS ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, use our services, or contact us. By accessing our services, you agree to the terms of this policy.</p>
+        
+        <h4>Information We Collect</h4>
+        <p><strong>Personal Data:</strong> We may collect personal information such as your name, email address (satyamgascompany@gmail.com), phone number, delivery address, and payment details when you place an order, subscribe to updates, or contact customer support.</p>
+        <p><strong>Usage Data:</strong> Information like IP address, browser type, pages visited, and time spent on our website helps us improve user experience.</p>
+        
+        <h4>How We Use Your Information</h4>
+        <p>To process gas cylinder bookings, manage deliveries, communicate order status, send service notifications, and improve our safety protocols. We may also use your email to respond to inquiries or send promotional offers (you may opt out at any time).</p>
+        
+        <h4>Data Sharing & Disclosure</h4>
+        <p>We do not sell or rent your personal data. We may share information with delivery partners, payment gateways, or legal authorities if required by law. All third parties are bound by confidentiality agreements.</p>
+        
+        <h4>Data Security</h4>
+        <p>We implement industry-standard security measures including encrypted data transmission and restricted access to personal information. However, no internet transmission is 100% secure.</p>
+        
+        <h4>Your Rights</h4>
+        <p>You can request access, correction, or deletion of your personal data by contacting us. We will respond within a reasonable timeframe.</p>
+        
+        <h4>Children's Privacy</h4>
+        <p>Our services are not directed to individuals under 18. We do not knowingly collect data from minors.</p>
+        
+        <h4>Changes to This Policy</h4>
+        <p>We may update this Privacy Policy periodically. The revised date will be indicated at the top. Continued use of our services constitutes acceptance.</p>
+        
+        <h4>Contact Us</h4>
+        <p>For privacy-related questions: satyamgascompany@gmail.com or visit our contact page.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TERMS AND CONDITIONS SECTION -->
+  <div id="terms-section" class="page-section">
+    <div class="container">
+      <div class="terms-card">
+        <h2 class="section-title">Terms & Conditions</h2>
+        <p><strong>Last Updated:</strong> 01/01/2024</p>
+        <p>Welcome to SATYAM GAS. By accessing our website, booking gas cylinders, or using our delivery services, you agree to be bound by these Terms & Conditions. Please read carefully.</p>
+        
+        <h4>1. Services & Eligibility</h4>
+        <p>SATYAM GAS supplies LPG cylinders and related accessories to residential, commercial, and industrial customers. You must be at least 18 years old to place an order. We reserve the right to refuse service to any person.</p>
+        
+        <h4>2. Booking & Delivery</h4>
+        <p>Orders can be placed via phone, email, or our online form. Delivery timelines are estimated but we strive to deliver within 24-48 hours. Delays due to unforeseen circumstances will be communicated promptly.</p>
+        
+        <h4>3. Pricing & Payments</h4>
+        <p>Prices are subject to change based on market rates. Full payment is required before delivery unless credit terms are agreed in writing. We accept cash, UPI, bank transfer, and digital wallets.</p>
+        
+        <h4>4. Safety & Usage</h4>
+        <p>Customers must follow all safety guidelines provided with the gas cylinders. SATYAM GAS is not liable for misuse, unauthorized modifications, or improper storage. Report any cylinder defects immediately.</p>
+        
+        <h4>5. Refund & Cancellation</h4>
+        <p>Cancellations made before dispatch are eligible for full refund. After dispatch, cancellation may incur delivery charges. Refunds are processed within 7-10 business days.</p>
+        
+        <h4>6. Limitation of Liability</h4>
+        <p>To the maximum extent permitted by law, SATYAM GAS shall not be liable for indirect, incidental, or consequential damages arising from the use of our products or services. Our total liability shall not exceed the amount paid for the specific order.</p>
+        
+        <h4>7. Governing Law</h4>
+        <p>These Terms shall be governed by the laws of India. Any disputes shall be subject to the exclusive jurisdiction of courts in Indore, Madhya Pradesh.</p>
+        
+        <h4>8. Contact Information</h4>
+        <p>For questions or complaints: satyamgascompany@gmail.com or call our customer support.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT PAGE -->
+  <div id="contact-section" class="page-section">
+    <div class="container">
+      <div class="contact-card">
+        <h2 class="section-title">Contact SATYAM GAS</h2>
+        <p>We’re here to assist you with new connections, cylinder bookings, emergencies, or general inquiries. Reach out through any channel below.</p>
+        
+        <div class="contact-details-grid">
+          <div class="contact-item">
+            <i class="fas fa-envelope-open-text"></i>
+            <div><strong>Email</strong><br>satyamgascompany@gmail.com</div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <div><strong>Phone / Helpline</strong><br>+91 98260 12345 <span style="font-size: 0.8rem;">(24/7 Support)</span></div>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-whatsapp"></i>
+            <div><strong>WhatsApp</strong><br>+91 98260 12345</div>
+          </div>
+        </div>
+
+        <div class="address-block">
+          <i class="fas fa-location-dot" style="font-size: 1.4rem; color:#FFB347;"></i>
+          <h4 style="margin: 8px 0 4px;">Visit Our Office</h4>
+          <p><strong>Address:</strong> 5/1, Shoping Complex, Vijay Nagar, Indore, Indore, Madhya Pradesh, 452010<br>
+          <strong>Landmark:</strong> Near Vijay Nagar Square</p>
+          <p><strong>Business Hours:</strong> Monday - Saturday: 9:00 AM – 8:00 PM | Sunday: 10:00 AM – 4:00 PM (Emergency deliveries available)</p>
+        </div>
+
+        <div style="margin-top: 32px; background: #FFF3E0; border-radius: 24px; padding: 20px;">
+          <i class="fas fa-gas-pump"></i> <strong>Need urgent cylinder?</strong> Just call or email us with your customer ID. We prioritize safety and speed.
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-flex">
+    <div class="copyright">
+      <i class="far fa-copyright"></i> 2024-2025 SATYAM GAS – All Rights Reserved. | Empowering homes with safe energy.
+    </div>
+    <div class="footer-links">
+      <a href="#" data-page="privacy">Privacy Policy</a> |
+      <a href="#" data-page="terms">Terms & Conditions</a> |
+      <a href="#" data-page="contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Dynamic page navigation
+  const sections = {
+    home: document.getElementById('home-section'),
+    privacy: document.getElementById('privacy-section'),
+    terms: document.getElementById('terms-section'),
+    contact: document.getElementById('contact-section')
+  };
+
+  const navLinks = document.querySelectorAll('.nav-link');
+  const heroBtn = document.getElementById('heroContactBtn');
+  const footerLinks = document.querySelectorAll('.footer-links a');
+
+  function activatePage(pageId) {
+    // hide all sections
+    Object.values(sections).forEach(section => {
+      if (section) section.classList.remove('active-section');
+    });
+    if (sections[pageId]) {
+      sections[pageId].classList.add('active-section');
+    }
+    // update nav active style
+    navLinks.forEach(link => {
+      const linkPage = link.getAttribute('data-page');
+      if (linkPage === pageId) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const page = link.getAttribute('data-page');
+      if (page && sections[page]) activatePage(page);
+    });
+  });
+
+  if (heroBtn) {
+    heroBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      activatePage('contact');
+    });
+  }
+
+  footerLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const page = link.getAttribute('data-page');
+      if (page && sections[page]) activatePage(page);
+    });
+  });
+
+  // ensure home active class on initial load
+  const homeNav = document.querySelector('.nav-link[data-page="home"]');
+  if (homeNav) homeNav.classList.add('active');
+</script>
+</body>
+</html>
